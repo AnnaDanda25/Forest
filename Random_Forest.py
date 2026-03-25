@@ -10,7 +10,9 @@ X = iris.data  # Dane wejściowe
 y = iris.target  # Etykiety
 
 # Podział na zbiór treningowy i testowy (30% danych na testy)
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.3, random_state=42
+)
 
 # Inicjalizacja modelu Random Forest
 model = RandomForestClassifier(n_estimators=100, random_state=42)
@@ -23,4 +25,4 @@ y_pred = model.predict(X_test)
 
 # Ocena dokładności modelu
 accuracy = accuracy_score(y_test, y_pred)
-print(f'Dokładność modelu: {accuracy * 100:.2f}%')
+print(f"Dokładność modelu: {accuracy * 100:.2f}%")
