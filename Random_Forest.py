@@ -4,6 +4,9 @@ from sklearn.datasets import load_iris
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import accuracy_score
 from sklearn.ensemble import RandomForestClassifier
+from sklearn.tree import export_text
+from graphviz import Source
+from sklearn.tree import export_graphviz
 
 
 # =========================
@@ -207,3 +210,28 @@ if __name__ == "__main__":
 
     print("\nRandom Forest ze sklearn")
     print("Dokładność:", round(sklearn_accuracy * 100, 2), "%")
+
+    # Wizualizacja pierwszego drzewa w Random Forest
+    from sklearn.tree import export_text
+
+    tree_rules = export_text(
+        sklearn_forest.estimators_[0], feature_names=iris["feature_names"]
+    )
+    print("\nWizualizacja drzewa decyzyjnego w Random Forest:")
+    print(tree_rules)
+
+    # Wizualizacja drzewa w Graphviz
+    from sklearn.tree import export_graphviz
+    from graphviz import Source
+
+    dot_data = export_graphviz(
+        sklearn_forest.estimators_[0],
+        out_file=None,
+        feature_names=iris.feature_names,
+        class_names=iris.target_names,
+        filled=True,
+        rounded=True,
+    )
+    graph = Source(dot_data)
+    graph.render("decision_tree")  # Zapisuje jako plik PDF o nazwie "decision_tree.pdf"
+    graph.view()  # Otwiera plik w domyślnym programie
